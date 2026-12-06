@@ -1,35 +1,31 @@
 package Hashing;
 
-import java.util.HashSet;
+import java.util.HashMap;
 
-class Solution {
-    public int longestConsecutive(int[] nums) {
+class maxSubarraySum {
+    public int maxSubarraySum(int[] arr, int k) {
 
-        HashSet<Integer> set = new HashSet<>(nums.length * 2);
+        HashMap<Integer, Integer> map = new HashMap<>();
 
-        for (int num : nums) {
-            set.add(num);
-        }
+        int sum = 0;
+        int maxLength = 0;
 
-        int max = 0;
+        map.put(0, -1);
 
-        for (int num : set) {
+        for (int i = 0; i < arr.length; i++) {
 
-            if (!set.contains(num - 1)) {
+            sum += arr[i];
 
-                int current = num;
-                int count = 1;
+            int required = sum - k;
 
-                while (current != Integer.MAX_VALUE &&
-                        set.contains(current + 1)) {
-                    current++;
-                    count++;
-                }
-
-                max = Math.max(max, count);
+            if (map.containsKey(required)) {
+                int length = i - map.get(required);
+                maxLength = Math.max(maxLength, length);
             }
+
+            map.putIfAbsent(sum, i);
         }
 
-        return max;
+        return maxLength;
     }
 }
